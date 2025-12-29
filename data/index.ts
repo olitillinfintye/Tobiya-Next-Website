@@ -103,7 +103,7 @@ export const DATA = {
   about: {
     profile: {
       name: "Tobiya Game Studio",
-      // title: "XR & Interactive Experiences Studio",
+      title: "XR & Interactive Experiences Studio",
       image: "",
       description: [
         "Tobiya Game Studio is an innovator in game development, with a high focus on extended reality (XR) and interactive experiences. Started by a team of passionate creators and technologists, the studio aims to change the way players experience virtual worlds by fusing engaging narratives with the latest XR abilities.",

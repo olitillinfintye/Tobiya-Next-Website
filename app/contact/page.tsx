@@ -5,7 +5,6 @@ import React, {
     useCallback,
 } from "react";
 import { addToast } from "@heroui/react";
-import emailjs from "@emailjs/browser";
 
 import { ContactFormData, ContactPageState } from "@/components/contact/types";
 import { PageHeader } from "@/components/page-header";
@@ -31,67 +30,49 @@ const ContactPage: React.FC = () => {
     async (formData: ContactFormData): Promise<void> => {
       setState((prev) => ({ ...prev, isSubmitting: true, error: null }));
 
-      const missingVars = Object.entries(EMAIL_CONFIG)
-        .filter(([_, value]) => !value)
-        .map(([key]) => `NEXT_PUBLIC_EMAILJS_${key.toUpperCase().replace(/([A-Z])/g, "_$1")}`);
-      if (missingVars.length > 0) {
-        // Fallback: open user's email client using mailto when EmailJS isn't configured
-        const to = DATA.contact.email ?? "oliyadtesfaye2020@gmail.com";
-        const subject = formData.subject || "Website contact";
-        const body = `${formData.message}\n\nFrom: ${formData.name} <${formData.email}>`;
-        const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-          body,
-        )}`;
-
-        addToast({
-          title: "Using mail client fallback",
-          description: "EmailJS is not configured — opening your mail client to send the message.",
-          color: "warning",
-        });
-
-        // open mail client
-        if (typeof window !== "undefined") {
-          window.open(mailto);
-        }
-
-        setState((prev) => ({ ...prev, isSubmitting: false }));
-        return;
-      }
-
       try {
-        const templateParams = {
-          from_name: formData.name,
-          from_email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-        };
-
-        await emailjs.send(
-          EMAIL_CONFIG.serviceId!,
-          EMAIL_CONFIG.templateId!,
-          templateParams,
-          EMAIL_CONFIG.publicKey!,
-        );
-
-        setState((prev) => ({ ...prev, isSuccess: true }));
-        addToast({
-          title: "Message Sent Successfully",
-          description:
-            "Thank you for your message! I'll get back to you soon.",
-          color: "success",
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
         });
+
+        const data = await res.json();
+
+        if (res.ok && data.ok) {
+          setState((prev) => ({ ...prev, isSuccess: true }));
+          addToast({
+            title: "Message Sent Successfully",
+            description: "Thank you for your message! We'll get back to you soon.",
+            color: "success",
+          });
+        } else {
+          // If the server reports SMTP not configured, fallback to mailto
+          if (data?.error === "SMTP configuration missing") {
+            const to = DATA.contact.email ?? "oliyadtesfaye2020@gmail.com";
+            const subject = formData.subject || "Website contact";
+            const body = `${formData.message}\n\nFrom: ${formData.name} <${formData.email}>`;
+            const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+              body,
+            )}`;
+
+            addToast({
+              title: "Using mail client fallback",
+              description: "Server SMTP is not configured — opening your mail client to send the message.",
+              color: "warning",
+            });
+
+            if (typeof window !== "undefined") window.open(mailto);
+          } else {
+            const errorMessage = data?.error || "Failed to send message. Please try again later.";
+            setState((prev) => ({ ...prev, error: errorMessage }));
+            addToast({ title: "Failed to Send Message", description: errorMessage, color: "danger" });
+          }
+        }
       } catch (error) {
-        const errorMessage =
-          error instanceof Error
-            ? error.message
-            : "Failed to send message. Please try again later.";
-
+        const errorMessage = error instanceof Error ? error.message : "Failed to send message. Please try again later.";
         setState((prev) => ({ ...prev, error: errorMessage }));
-        addToast({
-          title: "Failed to Send Message",
-          description: errorMessage,
-          color: "danger",
-        });
+        addToast({ title: "Failed to Send Message", description: errorMessage, color: "danger" });
       } finally {
         setState((prev) => ({ ...prev, isSubmitting: false }));
       }
