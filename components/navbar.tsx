@@ -44,7 +44,7 @@ export const Navigation = () => {
               href="/"
               onClick={() => setIsMenuOpen(false)}
             >
-              Portfolio
+              Tobiya Studio
             </Link>
           </motion.div>
         </NavbarBrand>

@@ -1,24 +1,24 @@
 export const DATA = {
   home: {
     hero: {
-      name: "Sofiane Bahmed",
-      title: "Full stack developer & UI/UX Designer",
+      name: "Tobiya Game Studio",
+      title: "Innovators in XR and interactive experiences",
       subtitle:
-        "I build fast, accessible and visually engaging web experiences.",
+        "Pushing the boundaries of storytelling and engagement through immersive technologies in Ethiopia.",
     },
     skills: {
-      sectionTitle: "Skills & Expertise",
+      sectionTitle: "Services",
       sectionDescription:
-        " Specialized in creating modern digital experiences with cutting-edge technologies",
+        "Specialized in creating XR and interactive digital experiences with cutting-edge technologies",
       overview: [
         {
-          name: "UI/UX Design",
+          name: "Game Development",
           level: 95,
           icon: "lucide:layout-dashboard",
           color: "primary",
         },
         {
-          name: "Frontend Development",
+          name: "XR Development",
           level: 90,
           icon: "lucide:code",
           color: "secondary",
@@ -30,7 +30,7 @@ export const DATA = {
           color: "success",
         },
         {
-          name: "Motion Design",
+          name: "Interactive Game Exprieances",
           level: 88,
           icon: "lucide:video",
           color: "warning",
@@ -102,14 +102,12 @@ export const DATA = {
   },
   about: {
     profile: {
-      name: "Sofiane Bahmed",
-      title: "Full Stack Developer",
-      image:
-        "https://res.cloudinary.com/devq06psf/image/upload/v1750626923/chic_soba_bkhd8o.png",
+      name: "Tobiya Game Studio",
+      // title: "XR & Interactive Experiences Studio",
+      image: "",
       description: [
-        "I'm a creative full-stack developer with a passion for UI/UX design and clean code. I focus on building beautiful, functional, and high-performance websites and web apps.",
-        "My approach is both technical and aesthetic — I enjoy turning complex problems into elegant user experiences. I work primarily with modern frameworks like React, Vite, and TailwindCSS.",
-        "Outside of code, I enjoy motion design, product strategy, and always pushing the boundaries of front-end development.",
+        "Tobiya Game Studio is an innovator in game development, with a high focus on extended reality (XR) and interactive experiences. Started by a team of passionate creators and technologists, the studio aims to change the way players experience virtual worlds by fusing engaging narratives with the latest XR abilities.",
+        "Our team is diverse, with experience from gaming, music, and technology. We value collaboration, innovation, and constant learning to lead in the evolution of interactive media.",
       ],
     },
     education: [
@@ -179,8 +177,9 @@ export const DATA = {
           { name: "Bun", icon: "logos:bun" },
           { name: "Python", icon: "logos:python" },
           { name: "MySQL", icon: "logos:mysql-icon" },
-          { name: "PostgresSQL", icon: "logos:postgresql" },
+          // { name: "PostgresSQL", icon: "logos:postgresql" },
           { name: "OpenAI", icon: "simple-icons:openai" },
+          { name: "Unity", icon: "simple-icons:unity" },
         ],
       },
       uiUx: {
@@ -192,7 +191,7 @@ export const DATA = {
           { name: "Notion", icon: "logos:notion-icon" },
         ],
       },
-      graphicDesign: {
+      gameDevelopment: {
         description:
           "My graphic work includes logos, branding, and posters using Adobe Suite.",
         tools: [
@@ -456,30 +455,36 @@ export const DATA = {
   contact: {
     heading:
       "Have a project in mind? Get in touch and let's create something amazing.",
+    website: "http://www.tobiyastudio.com/",
+    email: "oliyadtesfaye2020@gmail.com",
+    phone: "+251922039319",
     location: {
-      mapSrc:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.017947223557!2d-122.41941508468191!3d37.774929779759245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809cbb69f3ef%3A0x4c80b42c33b6a77d!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1715701234567!5m2!1sen!2sus",
-      address: "San Francisco, CA",
+      mapSrc: "https://maps.google.com?q=Addis%20Ababa&output=embed",
+      address: "Piyassa, Addis Ababa, Ethiopia",
     },
   },
   morphingTexts: {
-    about: ["Creative", "Passionate", "Developer"] as const,
-    projects: ["My Work", "Creations", "Experiments", "Innovations"] as const,
+    about: ["Innovative", "Collaborative", "Immersive"] as const,
+    projects: ["Our Work", "Creations", "Experiments", "Innovations"] as const,
     contact: ["Let's", "Build", "Together"] as const,
   },
   navigation: [
     { name: "Home", href: "/", icon: "lucide:home" },
-    { name: "About", href: "/about", icon: "lucide:user" },
-    { name: "Projects", href: "/projects", icon: "lucide:folder-code" },
+    { name: "About Us", href: "/about", icon: "lucide:user" },
+    { name: "Team", href: "/team", icon: "lucide:users" },
+    { name: "Services", href: "/services", icon: "lucide:tool" },
+    { name: "Portfolio", href: "/projects", icon: "lucide:folder-code" },
+    { name: "Mission & Vision", href: "/mission-vision", icon: "lucide:target" },
+    { name: "Objectives", href: "/objectives", icon: "lucide:flag" },
     { name: "Contact", href: "/contact", icon: "lucide:send" },
   ],
   footer: {
-    name: "Sofiane Bahmed",
-    description: "Always interested in new projects and collaborations.",
+    name: "Tobiya Game Studio",
+    description: "We create interactive worlds that inspire exploration, foster connection, and redefine the boundaries of play.",
     contact: {
-      email: "hello@example.com",
-      phone: "+1 (555) 123-4567",
-      location: "San Francisco, CA",
+      email: "oliyadtesfaye2020@gmail.com",
+      phone: "+251922039319",
+      location: "Piyassa, Addis Ababa, Ethiopia",
     },
     socialLinks: [
       { platform: "X", url: "https://x.com", icon: "simple-icons:x" },
@@ -495,6 +500,74 @@ export const DATA = {
         icon: "mdi:dribbble",
       },
     ],
-    services: ["UI/UX Design", "Web Development", "Mobile Apps", "Consulting"],
+    services: ["Game Development", "AR/VR Application Development", "Prototyping and Concept VR Development", "Interactive Experience Design"],
   },
+  servicesList: [
+    {
+      name: "Game Development",
+      image: "https://placehold.co/600x400/png?text=Game+Development",
+    },
+    {
+      name: "AR/VR Application Development",
+      image: "https://placehold.co/600x400/png?text=AR%2FVR+Development",
+    },
+    {
+      name: "Prototyping and Concept VR Development",
+      image: "https://placehold.co/600x400/png?text=Prototyping",
+    },
+    {
+      name: "Interactive Experience Design",
+      image: "https://placehold.co/600x400/png?text=Interactive+Design",
+    },
+  ],
+  team: [
+    {
+      name: "Oliyad Tesfaye",
+      role: "CEO & XR Developer",
+      image:
+        "https://ui-avatars.com/api/?name=Oliyad+Tesfaye&background=0D9488&color=ffffff&size=256",
+    },
+    {
+      name: "Yohannis Alemayehu",
+      role: "AR Developer",
+      image:
+        "https://ui-avatars.com/api/?name=Yohannis+Alemayehu&background=7C3AED&color=ffffff&size=256",
+    },
+    {
+      name: "Same Samson",
+      role: "Audio Engineer",
+      image:
+        "https://ui-avatars.com/api/?name=Same+Samson&background=F97316&color=ffffff&size=256",
+    },
+    {
+      name: "Yonas HMichael",
+      role: "UI/UX Designer",
+      image:
+        "https://ui-avatars.com/api/?name=Yonas+HMichael&background=059669&color=ffffff&size=256",
+    },
+    {
+      name: "Tsedeniya Ably",
+      role: "3D Designer",
+      image:
+        "https://ui-avatars.com/api/?name=Tsedeniya+Ably&background=DB2777&color=ffffff&size=256",
+    },
+    {
+      name: "Dagim Bekele",
+      role: "Web Developer",
+      image:
+        "https://ui-avatars.com/api/?name=Dagim+Bekele&background=2563EB&color=ffffff&size=256",
+    },
+  ],
+  missionVision: {
+    mission:
+      "To harness the potential of XR to create immersive, interactive experiences that engage, educate, and inspire. We push storytelling boundaries through innovative design.",
+    vision:
+      "To develop interactive experiences that not only entertain but also challenge perceptions, break down barriers between digital and physical worlds, and spark imagination.",
+  },
+  objectives: [
+    "Innovate in XR Technology",
+    "Create Engaging Experiences",
+    "Nurture Collaboration and Community",
+    "Promote Education and Awareness",
+  ],
 } as const;

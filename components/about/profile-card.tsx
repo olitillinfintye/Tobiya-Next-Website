@@ -13,17 +13,40 @@ export const ProfileCard = memo(function ProfileCard({
   title,
   description,
 }: ProfileCardProps) {
+  
   return (
     <Card className="w-full max-w-6xl mx-auto p-0 md:p-0 mb-12 rounded-2xl dark:shadow-neutral-700 shadow-md overflow-hidden bg-white/90 dark:bg-black/60">
       <div className="flex flex-col mdplus:flex-row items-center md:items-start gap-8">
         {/* Left image card */}
         <div className="w-full md:w-[300px] relative h-[300px]">
           <Card isFooterBlurred className="w-full h-full">
-            <Image
-              alt="Profile background"
-              className="z-0 object-cover"
-              src={image}
-            />
+            {image ? (
+              <Image
+                alt="Profile background"
+                className="z-0 object-cover"
+                src={image}
+              />
+            ) : name && name.toLowerCase().includes("tobiya") ? (
+              <>
+                <Image
+                  alt="Tobiya white"
+                  className="hidden dark:block z-0 object-contain p-6 bg-transparent"
+                  src="/Tobiya%20white.png"
+                />
+                <Image
+                  alt="Tobiya black"
+                  className="block dark:hidden z-0 object-contain p-6 bg-transparent"
+                  src="/Tobiya%20black.png"
+                />
+              </>
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-primary-500 to-secondary-500 flex items-center justify-center">
+                <div className="text-white text-center">
+                  <div className="text-2xl font-bold">{name}</div>
+                  <div className="text-sm opacity-90">{title}</div>
+                </div>
+              </div>
+            )}
             <CardFooter className="absolute bg-black/50 bottom-0 z-10 border-t border-white/20">
               <div className="flex flex-col text-white">
                 <HighlightText className="text-lg font-semibold " text={name} />

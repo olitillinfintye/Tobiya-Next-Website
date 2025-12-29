@@ -34,14 +34,26 @@ const ContactPage: React.FC = () => {
       const missingVars = Object.entries(EMAIL_CONFIG)
         .filter(([_, value]) => !value)
         .map(([key]) => `NEXT_PUBLIC_EMAILJS_${key.toUpperCase().replace(/([A-Z])/g, "_$1")}`);
-
       if (missingVars.length > 0) {
-        console.error("Email configuration is incomplete:", missingVars);
+        // Fallback: open user's email client using mailto when EmailJS isn't configured
+        const to = DATA.contact.email ?? "oliyadtesfaye2020@gmail.com";
+        const subject = formData.subject || "Website contact";
+        const body = `${formData.message}\n\nFrom: ${formData.name} <${formData.email}>`;
+        const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+          body,
+        )}`;
+
         addToast({
-          title: "Failed to Send Message",
-          description: "Email configuration is incomplete. Please check environment variables.",
-          color: "danger",
+          title: "Using mail client fallback",
+          description: "EmailJS is not configured — opening your mail client to send the message.",
+          color: "warning",
         });
+
+        // open mail client
+        if (typeof window !== "undefined") {
+          window.open(mailto);
+        }
+
         setState((prev) => ({ ...prev, isSubmitting: false }));
         return;
       }
